@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}The Shortening Factory{% endblock %}
+{% block content %}
+<div class="factory-container">
+    <h1>The Shortening Factory 🏭</h1>
+
+    <form id="url-form">
+        <input type="url" name="url" id="url-input" placeholder="Enter a very, very, very long URL..." required>
+        <input type="text" name="custom_code" id="custom-code-input" placeholder="Optional: custom-code">
+        <button type="submit" id="submit-button">Shorten!</button>
+    </form>
+
+    <div class="animation-scene">
+        <div class="conveyor-belt"></div>
+        <div class="machine">
+            <div class="machine-gears">⚙️</div>
+        </div>
+        <div class="robot">🤖</div>
+        <div class="url-packet" id="url-packet">📄</div>
+    </div>
+
+    <div id="result-area" class="result-area">
+        </div>
+</div>
+{% endblock %}

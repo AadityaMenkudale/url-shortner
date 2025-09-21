@@ -1,0 +1,113 @@
+:root {
+    --factory-bg: #f0f4f7;
+    --conveyor-color: #8b4513;
+    --machine-color: #7f8c8d;
+    --robot-color: #3498db;
+}
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--factory-bg);
+    color: #333;
+    text-align: center;
+}
+nav { margin: 15px 0; }
+nav a { margin: 0 15px; text-decoration: none; color: #007BFF; font-weight: bold; }
+hr { border: 1px solid #ddd; }
+.factory-container {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+#url-form input {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    margin: 5px;
+}
+#url-form button {
+    padding: 10px 15px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+#url-form button:hover {
+    background-color: #218838;
+}
+/* --- Animation Scene --- */
+.animation-scene {
+    position: relative;
+    height: 200px;
+    margin-top: 40px;
+    overflow: hidden;
+}
+.conveyor-belt {
+    position: absolute;
+    bottom: 50px;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    background-color: var(--conveyor-color);
+    border-top: 3px solid #654321;
+    border-bottom: 3px solid #654321;
+}
+.machine {
+    position: absolute;
+    bottom: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 100px;
+    background-color: var(--machine-color);
+    border: 5px solid #6c7a7b;
+    border-radius: 10px;
+    z-index: 2;
+}
+.machine-gears {
+    font-size: 30px;
+    text-align: center;
+    line-height: 100px;
+    display: none;
+}
+.machine.processing .machine-gears {
+    display: block;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+.robot, .url-packet {
+    position: absolute;
+    font-size: 50px;
+    bottom: 70px;
+    transition: all 2s ease-in-out;
+    z-index: 3;
+}
+.robot { left: -100px; }
+.url-packet { left: -100px; opacity: 0; }
+/* --- Animation Trigger Classes --- */
+.robot.step1 { left: 20%; }
+.url-packet.step1 { left: 20%; opacity: 1; }
+.robot.step2, .url-packet.step2 { left: calc(50% - 25px); }
+.url-packet.step3 { opacity: 0; }
+.robot.step4 { left: 110%; }
+/* --- Result Area --- */
+.result-area {
+    margin-top: 20px;
+    padding: 15px;
+    background: #e9ecef;
+    border-radius: 5px;
+    min-height: 50px;
+    opacity: 0;
+    transition: opacity 1s;
+}
+.result-area.visible { opacity: 1; }
+.result-area .error { color: #dc3545; font-weight: bold; }
+.result-area .success { color: #007BFF; font-weight: bold; }
+.result-area a { color: #0056b3; text-decoration: none; }
